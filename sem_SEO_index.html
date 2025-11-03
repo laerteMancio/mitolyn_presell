@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MITOLYN</title>
+<meta name="description" content="Boost Your Energy & Support Healthy Metabolism Naturally">
+<style>/* Importando fontes arrojadas */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Lato:wght@300;400;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.presell4 {
+  font-family: "Lato", sans-serif;
+  color: #E0E0E0;
+  background: #1A1A2E;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* HERO FULLSCREEN - Layout Totalmente Diferente */
+.hero4 {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.hero4-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  filter: grayscale(50%) brightness(0.4);
+}
+
+.hero4-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1A1A2E 0%, rgba(15, 52, 96, 0.8) 100%);
+  z-index: 1;
+}
+
+.hero4-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.hero4-text {
+  max-width: 600px;
+}
+
+.hero4-title {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 700;
+  line-height: 0.9;
+  margin-bottom: 30px;
+  color: #E0E0E0;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  opacity: 0;
+}
+
+.hero4-title,
+.hero4-subtitle {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.loaded .hero4-title,
+.loaded .hero4-subtitle {
+  opacity: 1;
+}
+
+.hero4-subtitle {
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 300;
+  margin-bottom: 50px;
+  color: #B0B0B0;
+  line-height: 1.4;
+  opacity: 0;
+}
+
+.hero4-scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #B0B0B0;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  z-index: 2;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, #E94560);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* BOTÕES - Design Arrojado */
+.btn4 {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 40px;
+  background: linear-gradient(135deg, #E94560 0%, #FF6B8A 100%);
+  color: white;
+  text-decoration: none;
+  font-family: "Oswald", sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 1;
+}
+
+.btn4::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s;
+}
+
+.btn4:hover::before {
+  left: 100%;
+}
+
+.btn4:hover {
+  transform: translateX(10px);
+  box-shadow: 0 10px 40px rgba(233, 69, 96, 0.4);
+}
+
+.btn4-hero {
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 100%, 20px 100%);
+}
+
+.btn4-final {
+  border-radius: 0;
+  padding: 25px 50px;
+  font-size: 1.3rem;
+  clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
+  position: relative;
+}
+
+.btn4-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.btn4-arrow {
+  font-size: 1.5em;
+  transition: transform 0.3s ease;
+}
+
+.btn4:hover .btn4-arrow {
+  transform: translateX(5px);
+}
+
+/* SEÇÕES - Layout Assimétrico */
+.section4-label {
+  font-family: "Oswald", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #E94560;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.section4-label::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: #E94560;
+}
+
+/* PROBLEMA - Layout Assimétrico */
+.problem4 {
+  padding: 120px 0;
+  background: #0F3460;
+  position: relative;
+}
+
+.problem4::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(135deg, #1A1A2E, transparent);
+  clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.problem4-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.problem4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.problem4-title {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: #E0E0E0;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.problem4-paragraph {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  margin-bottom: 25px;
+  color: #B0B0B0;
+  font-weight: 300;
+}
+
+.problem4-visual {
+  position: relative;
+  height: 400px;
+}
+
+.problem4-shape {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(135deg, #E94560, #FF6B8A);
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+  animation: float 6s ease-in-out infinite;
+}
+
+/* SOLUÇÃO - Layout Invertido */
+.solution4 {
+  padding: 120px 0;
+  background: #1A1A2E;
+  position: relative;
+}
+
+.solution4::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(135deg, transparent, #0F3460);
+  clip-path: polygon(0 0, 70% 0, 100% 100%, 0% 100%);
+}
+
+.solution4-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.solution4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.solution4-text {
+  order: 2;
+}
+
+.solution4-visual {
+  order: 1;
+  position: relative;
+}
+
+.solution4-title {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: #E0E0E0;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.solution4-paragraph {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  margin-bottom: 25px;
+  color: #B0B0B0;
+  font-weight: 300;
+}
+
+.product4-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.product4-img {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px));
+  transition: transform 0.4s ease;
+}
+
+.product4-img:hover {
+  transform: scale(1.05);
+}
+
+.product4-glow {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  background: linear-gradient(135deg, #E94560, #FF6B8A);
+  opacity: 0.3;
+  filter: blur(20px);
+  z-index: -1;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+/* BENEFÍCIOS - Grid Dinâmico */
+.benefits4 {
+  padding: 120px 0;
+  background: #0F3460;
+  position: relative;
+}
+
+.benefits4-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.benefits4-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.benefits4-title {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  color: #E0E0E0;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.benefits4-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.benefit4-card {
+  background: #1A1A2E;
+  padding: 40px 30px;
+  position: relative;
+  transition: all 0.4s ease;
+  border: 1px solid rgba(233, 69, 96, 0.2);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+
+.benefit4-card--large {
+  grid-column: span 2;
+}
+
+.benefit4-card:hover {
+  transform: translateY(-10px);
+  border-color: #E94560;
+  box-shadow: 0 20px 40px rgba(233, 69, 96, 0.2);
+}
+
+.benefit4-number {
+  font-family: "Oswald", sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #E94560;
+  margin-bottom: 20px;
+}
+
+.benefit4-text {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #B0B0B0;
+  font-weight: 300;
+}
+
+.benefit4-accent {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #E94560, #FF6B8A);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/* CTA FINAL - Bloco Impactante */
+.final4 {
+  padding: 120px 0;
+  background: linear-gradient(135deg, #1A1A2E 0%, #0F3460 100%);
+  position: relative;
+  text-align: center;
+}
+
+.final4-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.final4-stats {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.stat4-item {
+  text-align: center;
+}
+
+.stat4-number {
+  font-family: "Oswald", sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #E94560;
+  display: block;
+}
+
+.stat4-label {
+  font-size: 1rem;
+  color: #B0B0B0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.final4-title {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #E0E0E0;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.final4-subtitle {
+  font-size: 1.4rem;
+  margin-bottom: 50px;
+  color: #B0B0B0;
+  font-weight: 300;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.final4-cta-wrapper {
+  margin-top: 60px;
+}
+
+/* FOOTER MINIMALISTA */
+.footer4 {
+  background: #1A1A2E;
+  padding: 60px 0;
+  border-top: 1px solid rgba(233, 69, 96, 0.2);
+}
+
+.footer4-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.footer4-content {
+  text-align: center;
+}
+
+.footer4-copyright {
+  font-size: 1rem;
+  color: #E0E0E0;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.footer4-disclaimer {
+  font-size: 0.9rem;
+  color: #B0B0B0;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+
+/* BOTÃO FLUTUANTE LATERAL */
+.floating4-cta {
+  position: fixed;
+  top: 50%;
+  right: 30px;
+  transform: translateY(-50%);
+  z-index: 1000;
+}
+
+.floating4-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 15px;
+  background: linear-gradient(135deg, #E94560, #FF6B8A);
+  color: white;
+  text-decoration: none;
+  font-family: "Oswald", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.floating4-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+}
+
+.floating4-icon {
+  font-size: 1.5rem;
+}
+
+.floating4-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* ANIMAÇÕES */
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+  50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.1); }
+}
+
+@keyframes glow {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.3; }
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 1024px) {
+  .hero4-content,
+  .problem4-container,
+  .solution4-container,
+  .benefits4-container,
+  .final4-container,
+  .footer4-container {
+    padding: 0 40px;
+  }
+  
+  .problem4-grid,
+  .solution4-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  
+  .solution4-text {
+    order: 1;
+  }
+  
+  .solution4-visual {
+    order: 2;
+  }
+  
+  .benefit4-card--large {
+    grid-column: span 1;
+  }
+  
+  .final4-stats {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero4-content,
+  .problem4-container,
+  .solution4-container,
+  .benefits4-container,
+  .final4-container,
+  .footer4-container {
+    padding: 0 20px;
+  }
+  
+  .hero4-scroll-indicator {
+    right: 20px;
+    bottom: 80px;    
+  }
+  
+  .problem4,
+  .solution4,
+  .benefits4,
+  .final4 {
+    padding: 80px 0;
+  }
+  
+  .final4-stats {
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .floating4-cta {
+    right: 20px;
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+  
+  .floating4-btn {
+    flex-direction: row;
+    padding: 15px 20px;
+  }
+  
+  .floating4-text {
+    writing-mode: initial;
+    text-orientation: initial;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero4-content,
+  .problem4-container,
+  .solution4-container,
+  .benefits4-container,
+  .final4-container,
+  .footer4-container {
+    padding: 0 15px;
+  }
+  
+  .problem4,
+  .solution4,
+  .benefits4,
+  .final4 {
+    padding: 60px 0;
+  }
+  
+  .benefit4-card {
+    padding: 30px 20px;
+  }
+  
+  .product4-img {
+    max-width: 300px;
+  }
+}
+
+/* Animação da esquerda para a direita */
+.fade-in-left {
+  opacity: 0;
+  transform: translateX(-50px);
+}
+
+.loaded .fade-in-left {
+  animation: fadeInLeft 0.8s ease forwards;
+}
+
+.delay-0 { animation-delay: 0s; }
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* HISTÓRIA */
+.story4 {
+  padding: 120px 0;
+  background: #1A1A2E;
+}
+
+.story4-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 60px;
+  text-align: center;
+}
+
+.story4-title {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: #E0E0E0;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.story4-paragraph {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  margin-bottom: 25px;
+  color: #B0B0B0;
+  font-weight: 300;
+}
+
+
+
+/* AUTORIDADE */
+.authority4 {
+  padding: 120px 0;
+  background: #0F3460;
+}
+
+.authority4-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 60px;
+  text-align: center;
+}
+
+.authority4-title {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: #E0E0E0;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.authority4-paragraph {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  margin-bottom: 25px;
+  color: #B0B0B0;
+  font-weight: 300;
+}
+
+
+
+/* PROMOÇÃO */
+.promo4 {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #E94560 0%, #FF6B8A 100%);
+  text-align: center;
+}
+
+.promo4-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.promo4-text {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+
+
+/* GARANTIA */
+.guarantee4 {
+  padding: 80px 0;
+  background: #1A1A2E;
+  text-align: center;
+}
+
+.guarantee4-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.guarantee4-text {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  color: #B0B0B0;
+  font-weight: 300;
+}
+
+
+
+/* FOOTER */
+.footer4 {
+  padding: 40px 0;
+  background: #0F3460;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #B0B0B0;
+}
+
+.footer4-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.footer4-content p {
+  margin-bottom: 10px;
+}
+
+.footer4-content p:last-child {
+  margin-bottom: 0;
+}
+
+</style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17543789901"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-17543789901');
+    </script>
+  
+</head>
+<body>
+<div class="presell4 loaded"><section class="hero4"><div class="hero4-overlay"></div><div class="hero4-bg" style="background-image:url(https://res.cloudinary.com/deocq6es3/image/upload/v1759924277/image2_pqgihe.png)"></div><div class="hero4-content"><div class="hero4-text "><h1 class="hero4-title fade-in-left delay-0">MITOLYN</h1><p class="hero4-subtitle fade-in-left delay-1">Boost Your Energy &amp; Support Healthy Metabolism Naturally</p><a href="https://e1ab5l5cq-iw264kqrz8di3x2n.hop.clickbank.net" target="_blank" rel="noopener noreferrer" class="btn4 btn4-hero fade-in-left delay-2"><span class="btn4-text">learn more</span><span class="btn4-arrow">→</span></a></div></div><div class="hero4-scroll-indicator"><div class="scroll-line"></div><span>SCROLL</span></div></section><section class="problem4"><div class="problem4-container"><div class="problem4-grid"><div class="problem4-text"><div class="section4-label">PROBLEM</div><h2 class="problem4-title">Feeling Tired All Day? Want to Boost Your Energy Naturally?</h2><p class="problem4-paragraph"></p></div><div class="problem4-visual"><div class="problem4-shape"></div></div></div></div></section><section class="solution4"><div class="solution4-container"><div class="solution4-grid"><div class="solution4-visual"><div class="product4-wrapper"><img src="https://res.cloudinary.com/deocq6es3/image/upload/v1759924277/image1_useyqn.png" alt="Produto" class="product4-img" loading="lazy"/><div class="product4-glow"></div></div></div><div class="solution4-text"><div class="section4-label">SOLUTION</div><h2 class="solution4-title">Discover a Natural Formula That Helps Restore Energy and Vitality</h2><p class="solution4-paragraph"></p></div></div></div></section><section class="benefits4"><div class="benefits4-container"><div class="benefits4-header"><div class="section4-label">BENEFITS</div><h2 class="benefits4-title">Product Benefits</h2></div><div class="benefits4-grid"><div class="benefit4-card benefit4-card--large" style="animation-delay:0s"><div class="benefit4-number">01</div><div class="benefit4-content"><p class="benefit4-text">Supports Natural Energy Production  Helps your body feel more energized and ready for daily activities.</p></div><div class="benefit4-accent"></div></div><div class="benefit4-card benefit4-card--small" style="animation-delay:0.1s"><div class="benefit4-number">02</div><div class="benefit4-content"><p class="benefit4-text">Promotes Healthy Metabolism  Supports the body’s natural metabolic processes in a safe way.</p></div><div class="benefit4-accent"></div></div><div class="benefit4-card benefit4-card--large" style="animation-delay:0.2s"><div class="benefit4-number">03</div><div class="benefit4-content"><p class="benefit4-text">Enhances Daily Vitality &amp; Focus  Helps you feel more alert, active, and productive throughout the day.</p></div><div class="benefit4-accent"></div></div></div></div></section><section class="promo4"><div class="promo4-container"><p class="promo4-text">Limited Time Offer  Boost Your Energy Naturally Today!</p></div></section><section class="final4"><div class="final4-container"><div class="final4-content"><h2 class="final4-title">Reclaim Your Vitality  Get Started!</h2><p class="final4-subtitle">Start feeling energized and revitalized today!</p><div class="final4-cta-wrapper"><a href="https://e1ab5l5cq-iw264kqrz8di3x2n.hop.clickbank.net" class="btn4 btn4-final" target="_blank" rel="noopener noreferrer"><span class="btn4-text">Get Started Now</span><span class="btn4-pulse"></span></a></div></div></div></section><footer class="footer4"><div class="footer4-container"><div class="footer4-content"><p>© 2025 Product Info Page. All rights reserved.</p><p>This is an informational page. For official purchases, visit the product&#x27;s official website.</p></div></div></footer></div>
+</body>
+</html>
